@@ -1,0 +1,58 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  siteName?: string;
+}
+
+const {
+  title = 'Portofolio — Full-Stack Web Developer',
+  description = 'Portofolio proyek RPL dan pengembangan web menggunakan TypeScript, Go, PostgreSQL, Docker, dan Nginx.',
+  siteName = 'Portofolio',
+} = Astro.props;
+
+const currentYear = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <a href="/" class="brand">{siteName}</a>
+        <nav class="nav-links" aria-label="Navigasi utama">
+          <a href="/#proyek">Proyek</a>
+          <a href="/#keahlian">Keahlian</a>
+          <a href="/#kontak">Kontak</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <span>© {currentYear} {siteName}. Dibangun statis dengan Astro & TypeScript.</span>
+        <span>Minimalis • Cepat • Tanpa Database</span>
+      </div>
+    </footer>
+  </body>
+</html>

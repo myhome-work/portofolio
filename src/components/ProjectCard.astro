@@ -1,0 +1,90 @@
+---
+interface Props {
+  id: string;
+  title: string;
+  summary: string;
+  year: number;
+  role: string;
+  techStack: string[];
+  featured?: boolean;
+}
+
+const { id, title, summary, year, role, techStack, featured = false } = Astro.props;
+---
+
+<a href={`/projects/${id}`} class:list={['card', 'project-card', { featured }]}>
+  <div class="card-top">
+    <span class="role">{role}</span>
+    <span class="year">{year}</span>
+  </div>
+
+  <h3 class="title">{title}</h3>
+  <p class="summary">{summary}</p>
+
+  <div class="tech-list">
+    {techStack.map((tech) => (
+      <span class="badge">{tech}</span>
+    ))}
+  </div>
+
+  <span class="read-more">Lihat studi kasus &rarr;</span>
+</a>
+
+<style>
+  .project-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    height: 100%;
+    text-decoration: none;
+  }
+
+  .project-card:hover {
+    transform: translateY(-2px);
+  }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+  }
+
+  .title {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .summary {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    flex: 1;
+  }
+
+  .tech-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.25rem;
+  }
+
+  .read-more {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--accent);
+    margin-top: 0.5rem;
+  }
+
+  .project-card:hover .read-more {
+    color: var(--accent-hover);
+  }
+
+  @media (min-width: 768px) {
+    .project-card.featured {
+      grid-column: span 2;
+    }
+  }
+</style>

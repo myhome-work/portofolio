@@ -1,16 +1,389 @@
 ---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import profile from '../data/profile.json';
+
+const allProjects = await getCollection('projects');
+const sortedProjects = allProjects.sort((a, b) => {
+  if (a.data.featured !== b.data.featured) {
+    return a.data.featured ? -1 : 1;
+  }
+  return b.data.year - a.data.year;
+});
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout
+  title={`${"Portofolio"}`}
+  description={profile.headline}
+  siteName={"Halo!"}
+>
+  <!-- Hero tanpa foto profil -->
+  <section class="hero">
+    <span class="status-pill">
+      <span class="status-dot" aria-hidden="true"></span>
+      {profile.availability}
+    </span>
+
+    <h1>{profile.name}</h1>
+    <p class="role-label">{profile.role} • {profile.location}</p>
+    <p class="headline">{profile.headline}</p>
+
+    <div class="hero-actions">
+      <a href="#proyek" class="btn btn-primary">Lihat Proyek</a>
+      <a href={profile.links.github} target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+        GitHub
+      </a>
+      <a href={`mailto:${profile.links.email}`} class="btn btn-secondary">
+        Email
+      </a>
+    </div>
+
+    <div class="stats-row">
+      <div class="card stat-card">
+        <strong>{sortedProjects.length}+ Proyek</strong>
+        <span>Web & Backend</span>
+      </div>
+      <div class="card stat-card">
+        <strong>TS • Go • SQL</strong>
+        <span>Stack Utama</span>
+      </div>
+      <div class="card stat-card">
+        <strong>Docker • Nginx</strong>
+        <span>Lab VM Debian</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tentang Saya & Pendidikan -->
+  <section id="tentang" class="section">
+    <div class="about-grid">
+      <div class="card">
+        <h2>Tentang Saya</h2>
+        {profile.about.map((paragraph) => (
+          <p class="about-text">{paragraph}</p>
+        ))}
+      </div>
+
+      <div class="card">
+        <h2>Pendidikan</h2>
+        {profile.education.map((edu) => (
+          <div class="timeline-item">
+            <div class="timeline-top">
+              <strong>{edu.school}</strong>
+              <span class="badge">{edu.period}</span>
+            </div>
+            <p class="timeline-sub">{edu.program}</p>
+            <ul class="clean-list">
+              {edu.highlights.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Bento Grid Proyek -->
+  <section id="proyek" class="section">
+    <div class="section-header">
+      <h2>Proyek Unggulan</h2>
+      <p>Kumpulan studi kasus pengembangan web dan simulasi arsitektur server.</p>
+    </div>
+
+    <div class="bento-grid">
+      {sortedProjects.map((project, index) => (
+        <ProjectCard
+          id={project.id}
+          title={project.data.title}
+          summary={project.data.summary}
+          year={project.data.year}
+          role={project.data.role}
+          techStack={project.data.techStack}
+          featured={index === 0 && project.data.featured}
+        />
+      ))}
+    </div>
+  </section>
+
+  <!-- Keahlian -->
+  <section id="keahlian" class="section">
+    <div class="section-header">
+      <h2>Keahlian & Teknologi</h2>
+      <p>Alat yang digunakan dalam proyek dan lingkungan lab lokal.</p>
+    </div>
+
+    <div class="skills-grid">
+      {profile.skills.map((group) => (
+        <div class="card skill-card">
+          <h3>{group.category}</h3>
+          <div class="tech-list">
+            {group.items.map((item) => (
+              <span class="badge">{item}</span>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Kontak -->
+  <section id="kontak" class="section">
+    <div class="card contact-card">
+      <div>
+        <h2>Mari Terhubung</h2>
+        <p>Tertarik berdiskusi tentang proyek atau peluang kolaborasi? Hubungi lewat tautan di samping.</p>
+      </div>
+      <div class="contact-links">
+        <a href={`mailto:${profile.links.email}`} class="btn btn-primary">Email</a>
+        <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+          LinkedIn
+        </a>
+        <a href={profile.links.github} target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+          GitHub
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    padding: 2rem 0 3rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.78rem;
+    font-family: var(--font-mono);
+    color: var(--text-secondary);
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    margin-bottom: 1.25rem;
+  }
+
+  .status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: #22c55e;
+  }
+
+  .hero h1 {
+    font-size: clamp(2rem, 4.5vw, 2.75rem);
+    font-weight: 700;
+    margin-bottom: 0.35rem;
+  }
+
+  .role-label {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--accent);
+    margin-bottom: 0.85rem;
+  }
+
+  .headline {
+    font-size: 1.1rem;
+    color: var(--text-primary);
+    max-width: 60ch;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.55rem 1.1rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    font-weight: 500;
+    border: 1px solid transparent;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .btn-primary {
+    background-color: var(--text-primary);
+    color: #ffffff;
+  }
+
+  .btn-primary:hover {
+    background-color: #1f2937;
+  }
+
+  .btn-secondary {
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    border-color: var(--border-subtle);
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--border-hover);
+  }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+
+  .stat-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 1rem 1.25rem;
+  }
+
+  .stat-card strong {
+    font-size: 1rem;
+    color: var(--text-primary);
+  }
+
+  .stat-card span {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+  }
+
+  .section {
+    padding: 3rem 0 0;
+  }
+
+  .section-header {
+    margin-bottom: 1.5rem;
+  }
+
+  .section-header h2 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+  }
+
+  .section-header p {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .about-grid h2 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+  }
+
+  .about-text {
+    font-size: 0.94rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .about-text:last-child {
+    margin-bottom: 0;
+  }
+
+  .timeline-item + .timeline-item {
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .timeline-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .timeline-sub {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    margin-bottom: 0.4rem;
+  }
+
+  .clean-list {
+    margin-left: 1.15rem;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+  }
+
+  .clean-list li {
+    margin-bottom: 0.3rem;
+  }
+
+  .bento-grid,
+  .skills-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .skill-card h3 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 0.85rem;
+  }
+
+  .tech-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .contact-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .contact-card h2 {
+    font-size: 1.25rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .contact-card p {
+    font-size: 0.92rem;
+    max-width: 50ch;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  @media (min-width: 768px) {
+    .stats-row,
+    .skills-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .about-grid,
+    .bento-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .contact-card {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+</style>

@@ -1,0 +1,41 @@
+{
+  "name": "Samuel Ferdinand Pappang",
+  "role": "Full-Stack Web Developer (RPL)",
+  "headline": "Membangun aplikasi web yang rapi, cepat, dan mudah dipelihara.",
+  "bio": "Situs portofolio ini sengaja dibangun statis tanpa database agar ringan dan cepat. Untuk contoh implementasi backend Go, PostgreSQL, Docker, dan Nginx, silakan lihat proyek unggulan di bawah.",
+  "availability": "Terbuka untuk peluang magang & proyek",
+  "about": [
+    "Saya fokus pada pengembangan perangkat lunak berbasis web dengan ketertarikan pada arsitektur backend, basis data relasional, dan tampilan antarmuka yang minimalis.",
+    "Portofolio ini sengaja dibangun statis dengan Astro dan TypeScript agar ringan, sementara pengujian container Docker, Nginx, dan backend Go saya simulasikan di lingkungan VM Debian lokal."
+  ],
+  "links": {
+    "github": "https://github.com/myhome-work",
+    "linkedin": "https://www.linkedin.com/in/samuel-ferdinand-pappang-78827b312/",
+    "email": "samuelferdinandpappang@gmail.com"
+  },
+   "education": [
+    {
+      "school": "SMK Negeri 2 Balikpapan",
+      "program": "Rekayasa Perangkat Lunak (RPL)",
+      "period": "2025 - Sekarang",
+      "highlights": [
+        "Fokus pada pemrograman web, basis data relasional, dan pemodelan sistem.",
+        "Aktif mengerjakan proyek aplikasi CRUD hingga API terintegrasi."
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "category": "Bahasa & Frontend",
+      "items": ["TypeScript", "HTML", "CSS"]
+    },
+    {
+      "category": "Backend & Basis Data",
+      "items": ["Go", "PostgreSQL", "REST API"]
+    },
+    {
+      "category": "Alat & Infrastruktur",
+      "items": ["Git", "Docker", "Nginx", "Linux (Debian)"]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+---
+title: "REST API Manajemen Catatan"
+summary: "Layanan backend ringan berbahasa Go dengan autentikasi JWT, validasi input ketat, dan pengujian endpoint."
+year: 2025
+role: "Backend Developer"
+techStack: ["Go", "PostgreSQL", "Docker"]
+featured: true
+repoUrl: "https://github.com/username/api-catatan-go"
+---
+
+## Masalah
+Kebutuhan layanan backend cepat dan terstruktur untuk menyimpan catatan pribadi per pengguna dengan pemisahan hak akses yang jelas.
+
+## Solusi & Arsitektur
+- Menggunakan arsitektur berlapis (*handler*, *service*, *repository*) agar kode mudah dirawat dan diuji.
+- Kontainerisasi dengan Docker supaya lingkungan pengembangan konsisten.
+
+## Tantangan Teknis
+Menangani validasi data masuk dan pesan *error* yang konsisten di seluruh endpoint. Diselesaikan dengan membuat *helper response* terpusat dan *middleware* penanganan *error*.

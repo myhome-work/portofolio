@@ -1,0 +1,226 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import profile from '../../data/profile.json';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((project) => ({
+    params: { id: project.id },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+const { title, summary, year, role, techStack, repoUrl, liveUrl } = project.data;
+---
+
+<BaseLayout
+  title={`${title} — ${profile.name}`}
+  description={summary}
+  siteName={profile.name}
+>
+  <article class="case-study">
+    <a href="/#proyek" class="back-link">&larr; Kembali ke semua proyek</a>
+
+    <header class="project-header">
+      <div class="meta-row">
+        <span>{role}</span>
+        <span>&bull;</span>
+        <span>{year}</span>
+      </div>
+
+      <h1>{title}</h1>
+      <p class="lead">{summary}</p>
+
+      <div class="tech-list">
+        {techStack.map((tech) => (
+          <span class="badge">{tech}</span>
+        ))}
+      </div>
+
+      {(repoUrl || liveUrl) && (
+        <div class="action-links">
+          {liveUrl && (
+            <a href={liveUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              Buka Live Demo
+            </a>
+          )}
+          {repoUrl && (
+            <a href={repoUrl} target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              Lihat Kode (GitHub)
+            </a>
+          )}
+        </div>
+      )}
+    </header>
+
+    <hr class="divider" />
+
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .case-study {
+    max-width: 720px;
+    margin: 0 auto;
+    padding-top: 1rem;
+  }
+
+  .back-link {
+    display: inline-block;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    margin-bottom: 1.75rem;
+    transition: color 0.2s ease;
+  }
+
+  .back-link:hover {
+    color: var(--text-primary);
+  }
+
+  .project-header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .meta-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .project-header h1 {
+    font-size: clamp(1.8rem, 4vw, 2.35rem);
+    font-weight: 700;
+  }
+
+  .lead {
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+    line-height: 1.65;
+  }
+
+  .tech-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.25rem;
+  }
+
+  .action-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.55rem 1.1rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    font-weight: 500;
+    border: 1px solid transparent;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .btn-primary {
+    background-color: var(--text-primary);
+    color: #ffffff;
+  }
+
+  .btn-primary:hover {
+    background-color: #1f2937;
+  }
+
+  .btn-secondary {
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    border-color: var(--border-subtle);
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--border-hover);
+  }
+
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border-subtle);
+    margin: 2rem 0;
+  }
+
+  /* Tipografi untuk isi MDX */
+  .prose {
+    color: var(--text-secondary);
+    font-size: 0.98rem;
+    line-height: 1.75;
+  }
+
+  .prose :global(h2) {
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 2rem 0 0.75rem;
+  }
+
+  .prose :global(h3) {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 1.5rem 0 0.5rem;
+  }
+
+  .prose :global(p) {
+    margin-bottom: 1rem;
+  }
+
+  .prose :global(ul),
+  .prose :global(ol) {
+    margin: 0 0 1.1rem 1.4rem;
+  }
+
+  .prose :global(li) {
+    margin-bottom: 0.45rem;
+  }
+
+  .prose :global(strong) {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  .prose :global(code) {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    background-color: var(--bg-muted);
+    padding: 0.15rem 0.35rem;
+    border-radius: 5px;
+    border: 1px solid var(--border-subtle);
+  }
+
+  .prose :global(pre) {
+    background-color: #111827;
+    color: #f9fafb;
+    padding: 1rem 1.25rem;
+    border-radius: var(--radius-md);
+    overflow-x: auto;
+    margin: 1.25rem 0;
+  }
+
+  .prose :global(pre code) {
+    background: none;
+    border: none;
+    padding: 0;
+    color: inherit;
+  }
+</style>

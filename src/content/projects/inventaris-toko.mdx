@@ -1,0 +1,24 @@
+---
+title: "Sistem POS kasir"
+summary: "Aplikasi web full-stack untuk sistem CRUD kasir"
+year: 2026
+role: "Full-Stack Developer"
+techStack: ["TypeScript", "Go", "PostgreSQL", "Docker", "Nginx"]
+featured: true
+repoUrl: "https://github.com/myhome-work/kasir-toko"
+---
+
+## Masalah
+Biasanya sistem dan server akan down/lemot saat penggunaan sangat banyak oada saat yg bersamaan, maka di buatlah sistem POS kasir ini agar lebih ringan.
+
+## Solusi & Arsitektur
+- **Backend (Go + PostgreSQL):** REST API dengan autentikasi token dan pembagian hak akses (Admin & Kasir).
+- **Frontend (TypeScript):** Antarmuka bersih dan responsif agar nyaman dibuka di komputer maupun ponsel.
+- **Lingkungan Lab (VM Debian):** Dijalankan dalam kontainer Docker di belakang *reverse proxy* Nginx untuk simulasi server produksi.
+
+## Tantangan Teknis
+Saat beberapa transaksi terjadi bersamaan, jumlah stok sempat tidak akurat. Masalah ini diselesaikan dengan membungkus pembaruan stok ke dalam *database transaction* di PostgreSQL.
+
+## Hasil
+- Penggunaan hardware pada server dapat di kurangi dan bisa melakukan banyak transaksi pada saat bersamaan.
+- Seluruh alur instalasi dan struktur API sudah terdokumentasi di README repositori.
