@@ -1,43 +1,31 @@
-# Astro Starter Kit: Minimal
+# Portfolio — Samuel Ferdinand Pappang
 
-```sh
-npm create astro@latest -- --template minimal
-```
+Website portofolio resmi yang menampilkan profil, pengalaman, serta kumpulan proyek terbaik saya di bidang **Backend & Website Development**.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+**Live Website:** https://portofolio-theta-beige.vercel.app/
 
-## 🚀 Project Structure
+<img width="758" height="386" alt="image" src="https://github.com/user-attachments/assets/edf6478a-9299-46be-966a-c9b4cce0c7fe" />
 
-Inside of your Astro project, you'll see the following folders and files:
+---
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+### Yang Ada di Dalam Website Ini
+- **Tentang Saya:** Ringkasan latar belakang, keahlian utama, dan fokus karier saat ini.
+- **Pendidikan:** Tempat saya bersekolah saat ini dan pendidikan terakhir.
+- **Proyek Unggulan:** Proyek yang menurut saya paling kuat di portofolio.
+- **Keahlian & Teknologi:** Keahlian & Bidang yang saya fokus pelajari.
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+### Dibangun Dengan
+- **Framework:** Astro
+- **Styling:** Vanilla CSS
+- **Deployment:** Vercel
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+### Proyek Unggulan yang Ditampilkan
+1. **POS Kasir** — Sistem POS Kasir fullstack. (Dijalankan di VM Debian)
+2. **Website AKL** — Membuat desain pada web jurusan AKL sekolah. (https://minenoob-bot.github.io/websiteanak-akl/)
 
-Any static assets, like images, can be placed in the `public/` directory.
+---
 
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+### Terhubung dengan Saya
+- **Website:** https://portofolio-theta-beige.vercel.app/
+- **LinkedIn:** https://www.linkedin.com/in/samuel-ferdinand-pappang-78827b312/
+- **Email:** samuelferdinandpappang@gmail.com
